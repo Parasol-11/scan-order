@@ -132,6 +132,7 @@ main{flex:1;padding-bottom:88px}
 }
 .dish-img{width:96px;height:96px;border-radius:12px;flex:none;background-size:cover;background-position:center;cursor:zoom-in;position:relative}
 .hot-badge{position:absolute;top:-8px;right:-5px;background:#D93A2B;color:#fff;font-size:12px;font-weight:600;line-height:1;padding:5px 8px;border-radius:6px;transform:rotate(-14deg);box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:3;letter-spacing:.5px;white-space:nowrap}
+.new-badge{position:absolute;top:-8px;right:-5px;background:#E0832B;color:#fff;font-size:12px;font-weight:600;line-height:1;padding:5px 8px;border-radius:6px;transform:rotate(-14deg);box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:3;letter-spacing:.5px;white-space:nowrap}
 .img-mask{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s}
 .img-mask img{max-width:92vw;max-height:88vh;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .img-mask .img-close{position:fixed;top:18px;right:20px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -469,7 +470,7 @@ const MENU = [
   {id:"c17", cat:"cake", name:"KT草莓碗",       desc:"陶瓷碗勺 · 可重复使用", opts:[{name:"牛奶奶油",price:30},{name:"动物奶油",price:38}], img:"assets/kt-strawberry-bowl.webp"},
   {id:"c79", cat:"signature", name:"生日蛋糕款式", desc:"生日蛋糕款式多多，有需要提前微信联系", quote:true, img:"assets/birthday-promo.webp"},
   {id:"c18", cat:"signature", name:"巴斯克",         desc:"5寸 · 焦香浓郁", opts:[{name:"牛奶奶油",price:38},{name:"安佳动物奶油",price:48}], img:"assets/basque-5inch.webp"},
-  {id:"c82", cat:"signature", name:"圣诞草莓巴斯克", desc:"五寸", opts:[{name:"牛奶奶油",price:50},{name:"动物奶油",price:60}], img:"assets/christmas-strawberry-basque.webp"},
+  {id:"c82", cat:"signature", name:"圣诞草莓巴斯克", desc:"五寸", new:true, opts:[{name:"牛奶奶油",price:50},{name:"动物奶油",price:60}], img:"assets/christmas-strawberry-basque.webp"},
   {id:"c83", cat:"cake", name:"草莓桶", desc:"不锈钢桶 · 可重复使用", opts:[{name:"牛奶奶油",price:39},{name:"动物奶油",price:49}], img:"assets/strawberry-bucket.webp"},
   {id:"c19", cat:"cake", name:"肉松小贝",       desc:"海苔肉松 · 咸香松软", hot:true, price:12, img:"assets/meat-floss-xiaobei.webp"},
   {id:"c20", cat:"signature", name:"宝石爱心蛋糕",   desc:"六寸", price:58, img:"assets/gem-heart-cake.webp"},
@@ -597,7 +598,7 @@ function renderMenu(){
   const list=MENU.filter(d=>d.cat===state.cat);
   if(state.cat==="signature"){
     const priceOf = d => d.quote ? -1 : (d.opts && d.opts.length ? Math.min(...d.opts.map(o=>o.price)) : (d.price||0));
-    const rankOf = d => d.quote ? 0 : (d.hot ? 1 : 2);
+    const rankOf = d => d.quote ? 0 : (d.new ? 1 : (d.hot ? 2 : 3));
     list.sort((a,b)=> (rankOf(a)-rankOf(b)) || (priceOf(a)-priceOf(b)));
   } else if(state.cat==="cake"){
     list.sort((a,b)=> (b.hot?1:0)-(a.hot?1:0));
@@ -630,7 +631,7 @@ function renderMenu(){
     return `
       <div class="dish-card"${d.quote?' style="cursor:pointer" onclick="openContactCard()"':""}>
         ${d.img
-          ? `<div class="dish-img" style="background-image:url('${d.img}')" ${d.quote?"":`onclick="showImgPreview('${d.img}')"`}>${d.hot?`<span class="hot-badge">热销</span>`:""}</div>`
+          ? `<div class="dish-img" style="background-image:url('${d.img}')" ${d.quote?"":`onclick="showImgPreview('${d.img}')"`}>${d.hot?`<span class="hot-badge">热销</span>`:""}${d.new?`<span class="new-badge">新品</span>`:""}</div>`
           : `<div class="dish-icon" style="background:${c.color}">${c.icon}</div>`}
         <div class="dish-info">
           <div class="dish-name">${d.name}${d.tag?`<span class="dish-tag">${d.tag}</span>`:""}</div>
